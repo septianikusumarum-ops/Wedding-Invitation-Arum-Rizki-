@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+section {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+}
+
+/* COVER */
+.cover {
+  background-image: url('background-cover.jpg');
+  animation: zoomEffect 15s ease-in-out infinite alternate;
+}
+
+@keyframes zoomEffect {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+/* VIDEO */
+.video-section {
+  background: black;
+}
+
+.video-section video {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* LOCATION */
+.location {
+  background-image: url('background6.jpg');
+}
+
+/* GIFT */
+.gift {
+  background-image: url('background4.jpg');
+}
+
+.rekening-card {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 25px;
+}
+
+.rekening-card hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.4);
+  margin: 20px 0;
+}
+
+/* RSVP */
+.rsvp {
+  background-image: url('background5.jpg');
+}
+
+.rsvp-card {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.rsvp-card input,
+.rsvp-card select,
+.rsvp-card textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 15px;
+  border: none;
+  margin-top: 10px;
+}
+
+.rsvp-card textarea {
+  min-height: 80px;
+  resize: none;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rsvp-card button {
+  margin-top: 15px;
+  background: white;
+  color: black;
+}
+
+.wish-section h3 {
+  margin-bottom: 10px;
+}
+
+a.map-btn {
+  display: inline-block;
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.admin-btn {
+  background: white;
+  color: black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<section class="cover-section" style="background:url('background.cover.jpg') center/cover no-repeat;">
+  <div class="overlay">
+    <h1>Arum & Rizki</h1>
+    <p>Kepada Yth. <span id="guestName"></span></p>
+    <button onclick="bukaUndangan()">
+      Buka Undangan
+    </button>
+    <br>
+    <button id="adminShareBtn" class="admin-btn" onclick="shareWA()" style="display:none;">
+      Share WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <video autoplay muted playsinline width="100%">
+    <source src="background234.mp4" type="video/mp4">
+  </video>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" style="background:url('background6.jpg') center/cover no-repeat;">
+  <h2>Lokasi Acara</h2>
+  <p>Museum Brawijaya Malang</p>
+
+  <a href="https://share.google/QBZwpmG9ujK1Q8Pw7" target="_blank">
+    Lihat di Google Maps
+  </a>
+</section>
+
+<!-- GIFT -->
+<section class="gift">
+  <div class="overlay"></div>
+  <div class="content">
+
+    <h1>Wedding Gift</h1>
+
+  <div class="rekening-card">
+
+      <p>Bank BCA</p>
+      <p>a.n. Riedho Septiani Kusumaningrum</p>
+      <p>8161833207</p>
+      <button onclick="salinRekening('8161833207', this)">
+        Salin Rekening
+      </button>
+
+      <hr>
+
+      <p>Bank BCA</p>
+      <p>a.n. Mukhamad Rizki Arifanto</p>
+      <p>0112892077</p>
+      <button onclick="salinRekening('0112892077', this)">
+        Salin Rekening
+      </button>
+
+    </div>
+
+   </div>
+</section>
+
+<section class="rsvp-section" style="background:url('background5.jpg') center/cover no-repeat;">
+<section class="rsvp fade-in">
+  <div class="overlay"></div>
+  <div class="content">
+
+    <h1>Reservasi Kehadiran</h1>
+
+    <div class="rsvp-card">
+
+      <!-- FORM RESERVASI (ATAS) -->
+      <form id="rsvpForm">
+
+        <input type="text" id="nama" placeholder="Nama" required>
+        <select id="kehadiran" required>
+          <option value="">Konfirmasi Kehadiran</option>
+          <option>Hadir</option>
+          <option>Tidak Hadir</option>
+        </select>
+
+        <input type="number" id="jumlah" placeholder="Jumlah Tamu" min="1">
+
+        <button type="submit">Kirim Reservasi</button>
+
+      </form>
+
+      <!-- BEST WISHES (BAWAH) -->
+      <div class="wish-section">
+        <h3>Best Wishes</h3>
+        <textarea id="ucapan" placeholder="Tulis doa & harapan..."></textarea>
+        <button type="button" onclick="kirimUcapan()">Kirim Ucapan</button>
+      </div>
+
+      <!-- TEMPAT TAMPIL UCAPAN -->
+      <div id="daftarUcapan"></div>
+
+    </div>
+
+  </div>
+</section>
+
+/* Ambil Parameter */
+const urlParams = new URLSearchParams(window.location.search);
+const nama = urlParams.get('to');
+const admin = urlParams.get('admin');
+
+/* Tampilkan Nama Tamu */
+if(nama) {
+  document.getElementById("namaTamu").innerText = decodeURIComponent(nama);
+} else {
+  document.getElementById("namaTamu").innerText = "Bapak/Ibu/Saudara/i";
+}
+
+/* Admin Button */
+if(admin === "arum" || admin === "ricky") {
+  document.getElementById("adminShareBtn").style.display = "inline-block";
+}
+
+/* Salin Rekening */
+function salinRekening(nomor, tombol) {
+  navigator.clipboard.writeText(nomor).then(() => {
+    tombol.innerText = "Tersalin ✓";
+    setTimeout(() => {
+      tombol.innerText = "Salin Rekening";
+    }, 2000);
+  });
+}
+
+/* Share WA */
+function shareWA() {
+
+  const guestName = nama || "Bapak/Ibu/Saudara/i";
+  const link = window.location.origin + "/?to=" + encodeURIComponent(guestName);
+
+  const pesan =
+`Assalamu’alaikum Wr. Wb.
+
+Tanpa mengurangi rasa hormat, kami mengundang
+${guestName}
+untuk hadir dalam acara pernikahan kami.
+
+Silakan buka undangan berikut:
+${link}`;
+
+  const waLink = "https://wa.me/?text=" + encodeURIComponent(pesan);
+  window.open(waLink, "_blank");
+}
+
+<script>
+document.getElementById("rsvpForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Terima kasih atas konfirmasinya 🤍");
+});
+</script>
+
+<script>
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbxKCCr_dnq-IN4UeiOrvrWAXT_e-B7rYfODGO0Pr1JHU2vKl6ODdArxA5vDq8p0PI1A/exec";
+
+/* RSVP Submit */
+document.getElementById("rsvpForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = {
+    nama: document.getElementById("nama").value,
+    kehadiran: document.getElementById("kehadiran").value,
+    jumlah: document.getElementById("jumlah").value,
+    ucapan: ""
+  };
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(() => {
+    alert("Reservasi berhasil dikirim 🤍");
+    document.getElementById("rsvpForm").reset();
+  });
+});
+
+/* Kirim Ucapan */
+function kirimUcapan() {
+
+  const data = {
+    nama: document.getElementById("nama").value || "Tamu",
+    kehadiran: "",
+    jumlah: "",
+    ucapan: document.getElementById("ucapan").value
+  };
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(() => {
+
+    tampilUcapan(data.nama, data.ucapan);
+
+    document.getElementById("ucapan").value = "";
+  });
+}
+
+/* Tampilkan Ucapan */
+function tampilUcapan(nama, pesan) {
+  const container = document.getElementById("daftarUcapan");
+
+  const box = document.createElement("div");
+  box.style.marginTop = "15px";
+  box.style.padding = "15px";
+  box.style.background = "rgba(255,255,255,0.1)";
+  box.style.borderRadius = "15px";
+
+  box.innerHTML = `<strong>${nama}</strong><br>${pesan}`;
+
+  container.prepend(box);
+}
+
+/* Fade Animation */
+const faders = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+faders.forEach(fader => {
+  observer.observe(fader);
+});
+
+</script>
+
+// ======================
+// BUKA UNDANGAN
+// ======================
+
+function bukaUndangan() {
+
+  document.querySelector('.video-section')
+    .scrollIntoView({behavior:'smooth'});
+
+  const music = document.getElementById("bgMusic");
+
+  music.currentTime = 5;
+  music.volume = 0;
+  music.play();
+
+  // Fade in
+  let fadeIn = setInterval(() => {
+    if (music.volume < 1) {
+      music.volume += 0.02;
+    } else {
+      clearInterval(fadeIn);
+    }
+  }, 60);
+}
+
+
+// ======================
+// TURUNKAN VOLUME DI GIFT
+// ======================
+
+const giftSection = document.querySelector('.gift-section');
+
+const giftObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.5; // lebih lembut
+    }
+  });
+}, { threshold: 0.6 });
+
+giftObserver.observe(giftSection);
+
+
+// ======================
+// LEBIH KECIL DI RSVP
+// ======================
+
+const rsvpSection = document.querySelector('.rsvp-section');
+
+const rsvpObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.3; // makin lembut
+    }
+  });
+}, { threshold: 0.6 });
+
+rsvpObserver.observe(rsvpSection);
+
+
+// ======================
+// FADE OUT DI AKHIR RSVP
+// ======================
+
+const endObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+
+      const music = document.getElementById("bgMusic");
+
+      let fadeOut = setInterval(() => {
+        if (music.volume > 0.05) {
+          music.volume -= 0.02;
+        } else {
+          music.pause();
+          clearInterval(fadeOut);
+        }
+      }, 100);
+
+    }
+  });
+}, { threshold: 0.9 });
+
+endObserver.observe(rsvpSection);
+
+</script>
+<audio id="bgMusic" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
